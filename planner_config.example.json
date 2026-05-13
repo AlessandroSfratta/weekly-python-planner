@@ -1,0 +1,153 @@
+{
+  "_instructions": "Template for the coding agent. The operator must not edit this file by hand: the coding agent uses it as the base to generate planner_config.json after the exact confirmation phrase. Keys starting with _ are documentation and are ignored by the planner.",
+  "schema_version": 1,
+  "profile_name": "My Weekly Smart Planner",
+  "setup_status": "draft",
+  "setup_confirmation_phrase": "i have nothing more to add create my weekly schedule",
+  "pre_end_alert_minutes": 5,
+  "extension_minutes": 20,
+  "notification_sound": "Glass",
+  "use_voice": true,
+  "backlog_path": "planner_backlog.json",
+  "logs_dir": "planner_logs",
+  "max_end_time": "23:15",
+  "min_flexible_block_minutes": 10,
+  "fixed_times": {
+    "work": ["09:00", "12:00"],
+    "lunch": ["14:10", "15:20"],
+    "dinner": ["21:00", "22:00"],
+    "evening_light": ["22:00", "23:00"]
+  },
+  "focus_projects": {
+    "focus_a": {
+      "name": "Learning Project",
+      "category": "Focus A",
+      "light_category": "Focus A Light",
+      "days": ["monday", "wednesday", "friday"],
+      "wrap_name": "Wrap Learning Project",
+      "friday_wrap_suffix": "weekly review",
+      "wrap_note": "Close notes, decisions and next action. Do not start a new deep task.",
+      "light_name": "Learning Project light",
+      "light_note": "Review notes, light reading, preparation or roadmap. No heavy debugging."
+    },
+    "focus_b": {
+      "name": "Build Project",
+      "category": "Focus B",
+      "light_category": "Focus B Light",
+      "days": ["tuesday", "thursday"],
+      "wrap_name": "Wrap Build Project",
+      "friday_light_suffix": "backlog closure",
+      "wrap_note": "Save output, decisions and next concrete task. Close the scope.",
+      "light_name": "Build Project light",
+      "light_note": "One-hour micro-task: TODO, decision, flow, review or preparation for the next deep session."
+    }
+  },
+  "focus_a_days": ["monday", "wednesday", "friday"],
+  "focus_b_days": ["tuesday", "thursday"],
+  "physical_activity_days": ["monday", "wednesday", "saturday"],
+  "shopping_days": ["tuesday", "thursday", "saturday"],
+  "secondary_projects": [
+    "Personal Website",
+    "Learning Side Project",
+    "Creative Hobby Project"
+  ],
+  "secondary_rotation": [
+    "Personal Website",
+    "Learning Side Project",
+    "Creative Hobby Project",
+    "Buffer / recovery / refinements"
+  ],
+  "secondary_rotation_offset": 0,
+  "deep_work_windows": [["12:20", "14:10"], ["15:20", "17:30"]],
+  "focus_a_phases": [
+    {
+      "name": "Learning Project - Theory",
+      "ratio": 0.3,
+      "note": "Theory, lessons or reading. Keep this bounded so it does not consume the whole deep block."
+    },
+    {
+      "name": "Learning Project - Practice",
+      "ratio": 0.45,
+      "note": "Main section: exercises, implementation, drills or concrete application."
+    },
+    {
+      "name": "Learning Project - Research",
+      "ratio": 0.2,
+      "note": "Documentation, examples, articles and comparison with real cases."
+    },
+    {
+      "name": "Learning Project - Final synthesis",
+      "ratio": 0.05,
+      "category": "Review",
+      "note": "Formula: today I learned X, applied Y, next I need to do Z."
+    }
+  ],
+  "focus_b_phases": [
+    {
+      "name": "Build Project - Task planning",
+      "ratio": 0.15,
+      "category": "Planning",
+      "note": "Choose one concrete output before producing."
+    },
+    {
+      "name": "Build Project - Deep production",
+      "ratio": 0.6,
+      "note": "Produce a concrete artifact: document, design, UI, API, flow, prompt or updated TODO."
+    },
+    {
+      "name": "Build Project - Decisions / problem solving",
+      "ratio": 0.15,
+      "note": "Resolve one blocker or decision without opening too many branches."
+    },
+    {
+      "name": "Build Project - TODO closure",
+      "ratio": 0.1,
+      "category": "Review",
+      "note": "Formula: today I produced X, Y remains open, next task is Z."
+    }
+  ],
+  "non_extendable_categories": [
+    "Work",
+    "Break",
+    "Lunch",
+    "Dinner",
+    "Recovery",
+    "Closure",
+    "Physical Activity",
+    "Errands"
+  ],
+  "week_schedule": {},
+  "_week_schedule_usage": "If you want to control a full day via JSON, add blocks under week_schedule.monday, week_schedule.tuesday, etc. If a day appears here, it replaces the smart generation for that day.",
+  "_week_schedule_example": {
+    "monday": [
+      {
+        "start": "09:00",
+        "end": "12:00",
+        "name": "Work",
+        "category": "Work",
+        "note": "Fixed block.",
+        "fixed": true,
+        "extendable": false,
+        "priority": 1,
+        "energy": "medium",
+        "project": null
+      },
+      {
+        "start": "12:20",
+        "end": "14:10",
+        "name": "Main project - deep block",
+        "category": "Focus A",
+        "note": "Custom block via JSON.",
+        "fixed": false,
+        "extendable": true,
+        "priority": 2,
+        "energy": "high",
+        "project": "Learning Project"
+      }
+    ]
+  },
+  "operator_profile": {
+    "timezone": "Europe/Rome",
+    "notes": "Filled through the setup-agent interview. This field is not used by runtime logic."
+  }
+}

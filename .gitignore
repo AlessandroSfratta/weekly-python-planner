@@ -1,0 +1,14 @@
+__pycache__/
+*.py[cod]
+
+planner_config.json
+planner_config.*.local.json
+*.local.json
+planner_backlog.json
+planner_logs/
+
+personal/
+
+.DS_Store
+.venv/
+venv/

@@ -1,0 +1,2 @@
+"""Weekly Smart Planner package."""
+
